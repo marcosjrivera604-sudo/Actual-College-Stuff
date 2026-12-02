@@ -45,12 +45,7 @@ public class PlayerMovement : MonoBehaviour
             position += gameObject.transform.right * -10;
             PerformRaycast(gameObject.transform.position, gameObject.transform.right * -10);
         }
-        if (kb.rKey.wasPressedThisFrame)
-        {
-            Restart();
-            ResetButton.ResetEverything();
-            return;
-        }
+        
         if(canmove == true)
         {
             gameObject.transform.position = position;
@@ -61,7 +56,13 @@ public class PlayerMovement : MonoBehaviour
             position = gameObject.transform.position;
             canmove = true;
         }
-        
+        if (kb.rKey.wasPressedThisFrame)
+        {
+            Restart();
+            ResetButton.ResetEverything();
+            
+        }
+
 
     }
     public void PerformRaycast(Vector3 start, Vector3 direction)
@@ -73,18 +74,27 @@ public class PlayerMovement : MonoBehaviour
         {
             MoveableObstacleScript moveable = hit.collider.gameObject.GetComponentInParent<MoveableObstacleScript>();
             StaticObjectScript nonMoveable = hit.collider.gameObject.GetComponentInParent <StaticObjectScript>();
-            
+            CheckpointScript checkpoint = hit.collider.gameObject.GetComponentInParent<CheckpointScript>();
             if(nonMoveable)
             {
                 canmove = false;
-                return;
+                
                 
             }
-            if (moveable)
+            else if (moveable)
             {
                 canmove = false;
                 moveable.GetComponent<MoveableObstacleScript>().CanItMove(direction);
+                
             }
+            else if (checkpoint)
+            {
+                canmove = false;
+                startPosition = gameObject.transform.position;
+                checkpoint.GetComponent<CheckpointScript>().CheckpointSet();
+            
+            }
+
             else
             {
                
@@ -95,6 +105,8 @@ public class PlayerMovement : MonoBehaviour
     }
     public void Restart()
     {
-        gameObject.transform.position = startPosition;
+        position = startPosition;
+        gameObject.transform.position = position;
+
     }
 }

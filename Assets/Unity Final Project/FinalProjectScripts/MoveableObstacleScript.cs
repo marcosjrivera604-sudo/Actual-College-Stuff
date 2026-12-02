@@ -6,16 +6,22 @@ public class MoveableObstacleScript : MonoBehaviour
 {
     Vector3 startPosition;
     bool move =true;
+    public bool slideable = false;
     void Start()
     {
         startPosition = gameObject.transform.position;
     }
     public void CanItMove(Vector3 moveDirection)
     {
+        
         PerformRayCast(gameObject.transform.position, moveDirection);
-        if (move == true)
+        if (move==true)
         {
             gameObject.transform.position += moveDirection;
+            if (slideable)
+            {
+                CanItMove(moveDirection);
+            }
 
         }
         else
@@ -49,6 +55,7 @@ public class MoveableObstacleScript : MonoBehaviour
             else
             {
                 move = true;
+                
             }
         }  
     }

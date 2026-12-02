@@ -18,7 +18,11 @@ public class ResetScript : MonoBehaviour
         }
         foreach (StaticObjectScript rp in staticObjectList)
         {
-            rp.ResetPosition();
+            
+            {
+                rp.ResetPosition();
+            }
+            
         }
 
 

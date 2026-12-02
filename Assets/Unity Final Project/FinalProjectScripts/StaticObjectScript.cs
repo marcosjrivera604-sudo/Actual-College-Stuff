@@ -6,10 +6,17 @@ public class StaticObjectScript : MonoBehaviour
     Vector3 startposition;
     void Start()
     {
-        startposition = transform.position;
+        if (Destroyable)
+        {
+            startposition = transform.position;
+        }
+            
     }
     public void ResetPosition()
     {
-        transform.position = startposition;
+        if (Destroyable)
+        {
+            transform.position = startposition;
+        }
     }
 }
